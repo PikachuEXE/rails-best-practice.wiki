@@ -84,7 +84,7 @@ gem 'bourbon' # Cross-browser style property mixin (SASS)
 I don't see any better solution
 ```ruby
 # forms
-gem "simple_form"
+gem 'simple_form'
 ```
 
 ### Meta data
@@ -119,4 +119,25 @@ gem 'rails_admin'
 # There is another one which is more customizable: 
 # gem 'activeadmin'
 # But this will do for early stage
+```
+
+### Asset Group
+```ruby
+# Gems used only for assets and not required
+# in production environments by default.
+group :assets do
+  gem 'sass-rails'
+  gem 'coffee-rails'
+  # Bootstrap SASS version
+  gem 'bootstrap-sass'
+
+  # Font Awesome, display icon with ease
+  gem 'font-awesome-sass-rails'
+
+  # See https://github.com/sstephenson/execjs#readme for more supported runtimes
+  # gem 'therubyracer', platforms: :ruby
+
+  # Oh the version is to prevent some gem requiring some old uglifier
+  gem 'uglifier', '>= 1.0.3'
+end
 ```
