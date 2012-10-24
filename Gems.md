@@ -51,3 +51,72 @@ The default one is crap :P
 gem 'unicorn'
 gem 'foreman'
 ```
+
+### Ruby Core Related
+```ruby
+# The default URI library is faulty
+gem 'addressable', require: "addressable/uri"
+```
+
+### Most app requires Auth
+```ruby
+# authetication
+gem 'devise'
+
+# authorization
+gem 'cancan'
+# Use roles for even easier management (optional, only if you want multi-roles)
+gem 'easy_roles'
+```
+
+### Now worry about displaying stuff
+```ruby
+# JS & Templates & CSS
+gem 'coffee-filter' # CoffeeScript inside HAML
+gem 'haml-rails' # HAML instead of ERB
+gem 'jquery-rails'
+gem 'jquery-rails-cdn' # Use CDN for distributing jQuery file
+
+gem 'bourbon' # Cross-browser style property mixin (SASS)
+```
+
+### Form
+I don't see any better solution
+```ruby
+# forms
+gem "simple_form"
+```
+
+### Meta data
+You know, like title, other meta tags inside head section  
+I used to use helpers in my old projects  
+But that is only because I didn't know it's existense
+```ruby
+# meta tags handling inside html head
+gem 'meta-tags', require: 'meta_tags'
+```
+
+### Email Style
+So you want to style email template using **separate CSS files**  
+but render with **inline style**?
+```ruby
+# Email Style
+gem 'roadie' # Inject CSS into email template as inline CSS
+```
+
+### Rails 3 only
+You probably don't need this soon
+Since it's in Rails 4
+```ruby
+# template caching from rails 4
+gem 'cache_digests'
+```
+
+### Site Management
+```ruby
+# Very basic admin panel
+gem 'rails_admin'
+# There is another one which is more customizable: 
+# gem 'activeadmin'
+# But this will do for early stage
+```
