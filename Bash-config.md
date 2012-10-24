@@ -1,5 +1,6 @@
-Read [this article](http://www.joshstaiger.org/archives/2005/07/bash_profile_vs.html)
+Read [this article](http://www.joshstaiger.org/archives/2005/07/bash_profile_vs.html)  
 OSX terminal run .bash_profile on every new window
+
 ### Setup .bash_profile
 ```
 if [ -f ~/.bashrc ]; then
