@@ -57,7 +57,7 @@ You should read that page now and come back
 
 * then make sure PostgreSQL load on startup  
 1. `mkdir -p ~/Library/LaunchAgents`  
-2. `cp /usr/local/Cellar/postgresql/`version`/homebrew.mxcl.postgresql.plist ~/Library/LaunchAgents/`  
+2. `cp /usr/local/Cellar/postgresql/**version**/homebrew.mxcl.postgresql.plist ~/Library/LaunchAgents/`  
 3. `launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist`
 
 **Now go set the `client_min_messages` to warning, to avoid log spam. But actually I don't care**
