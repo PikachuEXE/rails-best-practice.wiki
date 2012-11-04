@@ -71,7 +71,8 @@ You should read that page now and come back
 You can do these by CUI or GUI
 * `git config --global user.name "pikachuexe"`  
 * `git config --global user.email "pika@chu.exe"`  
-* `git config --global credential.helper osxkeychain`
+You can only do this through CUI (with git from homebrew)  
+* `git config --global credential.helper osxkeychain` (This is for https)
 
 ### GitHub
 **Follow [these steps](https://help.github.com/articles/generating-ssh-keys) to add SSH key, and add to GitHub**
