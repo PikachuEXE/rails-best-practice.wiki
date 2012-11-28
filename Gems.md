@@ -97,6 +97,12 @@ gem 'simple_form'
 gem 'simple_form_fancy_uploads' # There might be better extensions, explore regularly
 ```
 
+### Paagination
+```ruby
+# Pagination
+gem 'kaminari'
+```
+
 ### Meta data
 You know, like title, other meta tags inside head section  
 I used to use helpers in my old projects  
