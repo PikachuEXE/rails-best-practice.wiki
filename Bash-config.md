@@ -1,33 +1,77 @@
 Read [this article](http://www.joshstaiger.org/archives/2005/07/bash_profile_vs.html)  
 OSX terminal run .bash_profile on every new window
 
-### Setup .bash_profile
+### Setup `.profile`
+This is common for all shells like `bash` and `zsh`
 ```
-if [ -f ~/.bashrc ]; then
-   source ~/.bashrc
-fi
-if [ -f ~/.profile ]; then
-   source ~/.profile
-fi
-```
-### Setup .bashrc
-Here is Pika's version:  
-```
-PATH=$PATH:$HOME/.rvm/bin # Add RVM to PATH for scripting
-
-PATH=$PATH:/usr/local/rvm/bin # Add RVM to PATH for scripting
-
 export EDITOR=vim
-export BUNDLER_EDITOR=subl # Or Textmate
+export BUNDLER_EDITOR=subl
 
+### RVM
+[[ -d "$HOME/bin" ]] && PATH=$PATH:$HOME/bin
+[[ -d "/usr/local/bin" ]] && PATH=/usr/local/bin:$PATH
+
+### Custom bin?
 [[ -d "$HOME/bin" ]] && PATH=$PATH:$HOME/bin
 
+### Homebrew
 # Put homebrew things before system things
 [[ -d "/usr/local/bin" ]] && PATH=/usr/local/bin:$PATH
 
-# bash completion (optional)
-if [ -f `brew --prefix`/etc/bash_completion ]; then
-    . `brew --prefix`/etc/bash_completion
-fi
+### Heroku
+export PATH=/usr/local/heroku/bin:$PATH
 ```
-Note that the first 2 lines are added by RVM
+
+### Setup `.zshrc`
+I love [zsh](https://github.com/robbyrussell/oh-my-zsh)!!
+```
+# Look in ~/.oh-my-zsh/themes/
+# Optionally, if you set this to "random", it'll load a random theme each
+# time that oh-my-zsh is loaded.
+ZSH_THEME="robbyrussell"
+
+# Example aliases
+# alias zshconfig="mate ~/.zshrc"
+# alias ohmyzsh="mate ~/.oh-my-zsh"
+
+# Set to this to use case-sensitive completion
+# CASE_SENSITIVE="true"
+
+# Comment this out to disable weekly auto-update checks
+# DISABLE_AUTO_UPDATE="true"
+
+# Uncomment following line if you want to disable colors in ls
+# DISABLE_LS_COLORS="true"
+
+# Uncomment following line if you want to disable autosetting terminal title.
+DISABLE_AUTO_TITLE="true"
+
+# Uncomment following line if you want red dots to be displayed while waiting for completion
+# COMPLETION_WAITING_DOTS="true"
+
+# Which plugins would you like to load? (plugins can be found in ~/.oh-my-zsh/plugins/*)
+# Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
+# Example format: plugins=(rails git textmate ruby lighthouse)
+plugins=(osx rails3 git ruby brew bundler heroku)
+
+source $ZSH/oh-my-zsh.sh
+
+# Customize to your needs...
+
+
+### Profile
+[[ -f ~/.profile ]] && source ~/.profile
+```
+
+### Setup `.bash_profile`
+Call both `.bashrc` & common shell profile
+```
+[[ -f ~/.bashrc ]] && source ~/.bashrc
+[[ -f ~/.profile ]] && source ~/.profile
+```
+### Setup `.bashrc`
+This file should only contain bash only things, like adding bash addons  
+Here is Pika's version:  
+```
+[[ -f `brew --prefix`/etc/bash_completion ]] && source `brew --prefix`/etc/bash_completion
+```
