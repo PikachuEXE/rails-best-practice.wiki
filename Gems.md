@@ -13,6 +13,12 @@ ruby '1.9.3'
 ```
 Just add this line then it's done
 
+### Ruby Core Related
+```ruby
+# The default URI library is faulty
+gem 'addressable', require: "addressable/uri"
+```
+
 ### Rails
 Cannot build an app without one (Hey this is Rails guide)
 ```ruby
@@ -38,12 +44,6 @@ The default one is crap :P
 # Use `foreman start` to start
 gem 'unicorn'
 gem 'foreman'
-```
-
-### Ruby Core Related
-```ruby
-# The default URI library is faulty
-gem 'addressable', require: "addressable/uri"
 ```
 
 ### Most app requires Auth
