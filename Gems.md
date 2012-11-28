@@ -76,6 +76,13 @@ gem 'fog', '>=1.3.1'
 gem 'rmagick'
 ```
 
+### Google Analytics
+Why embed your own JS when someone does it already?  
+```ruby
+# Enable Google analytics without custom JS
+gem 'rack-google-analytics'
+```
+
 ### Most app requires Auth
 ```ruby
 # authetication
