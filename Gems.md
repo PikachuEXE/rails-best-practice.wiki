@@ -1,21 +1,9 @@
 ## Gemfile
 ### Source
-Now the official Rubygems API is down (on 2012-Oct-24)
-So you might want to use a temporary one
+No backup -,-
 ```ruby
-# Temporary fix for bundler
-# from http://hone.herokuapp.com/bundler%20heroku/2012/10/22/rubygems-and-the-dependency-api.html
-# TODO: remove this once Rubygems is back
-source "http://bundler-api.herokuapp.com"
-# Temporary fix end
-
 # Main source
-#source "https://rubygems.org"
-
-# Backup gem sources from
-# http://stackoverflow.com/questions/8693319/where-can-i-install-gems-from-when-rubygems-org-is-down
-#source "https://tokyo-m.rubygems.org"
-#source "https://production.cf.rubygems.org"
+source "https://rubygems.org"
 ```
 
 ### Specify Ruby version
