@@ -46,9 +46,12 @@ gem 'unicorn'
 gem 'foreman'
 ```
 
+### Background job might be needed
+```ruby
 # Background Processing
 gem 'sidekiq'
 gem 'redis'
+```
 
 ### Most app requires Auth
 ```ruby
