@@ -120,6 +120,12 @@ but render with **inline style**?
 gem 'roadie' # Inject CSS into email template as inline CSS
 ```
 
+### I18n
+```ruby
+# Internationalisation (I18n) for JS
+gem 'i18n-js', '>= 3.0.0.rc3'
+```
+
 ### Rails 3 only
 You probably don't need this soon
 Since it's in Rails 4
