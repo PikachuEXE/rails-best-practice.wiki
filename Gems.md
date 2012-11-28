@@ -93,6 +93,8 @@ I don't see any better solution
 ```ruby
 # forms
 gem 'simple_form'
+# extension
+gem 'simple_form_fancy_uploads' # There might be better extensions, explore regularly
 ```
 
 ### Meta data
