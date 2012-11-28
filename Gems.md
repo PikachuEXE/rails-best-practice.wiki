@@ -45,6 +45,13 @@ gem 'unicorn'
 gem 'foreman'
 ```
 
+### Heroku stuff
+```ruby
+# Exceptions and Performance (Heroku)
+gem "airbrake"
+gem "newrelic_rpm"
+```
+
 ### Background job might be needed
 ```ruby
 # Background Processing
