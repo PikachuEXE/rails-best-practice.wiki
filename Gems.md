@@ -54,7 +54,9 @@ gem 'devise'
 # authorization
 gem 'cancan'
 # Use roles for even easier management (optional, only if you want multi-roles)
-gem 'easy_roles'
+# gem 'easy_roles'
+# or
+# gem 'rolify'
 ```
 
 ### Now worry about displaying stuff
