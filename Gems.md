@@ -87,6 +87,10 @@ gem 'jquery-rails-cdn' # Use CDN for distributing jQuery file
 gem 'bourbon'          # Cross-browser style property mixin
 ```
 
+# Cells, Micro VC
+gem "cells"
+gem "actionmailer-with-request" # Required for using cells in action mailer
+
 ### Form
 I don't see any better solution
 ```ruby
@@ -168,6 +172,7 @@ end
 group :test, :development do
   # Testing
   gem "rspec-rails"
+  gem "rspec-cells"
   gem 'fuubar' # Great RSpec format
   gem "factory_girl_rails"
   gem "capybara" # Web Interaction
