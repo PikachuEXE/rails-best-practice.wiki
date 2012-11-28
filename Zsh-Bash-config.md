@@ -8,8 +8,7 @@ export EDITOR=vim
 export BUNDLER_EDITOR=subl
 
 ### RVM
-[[ -d "$HOME/bin" ]] && PATH=$PATH:$HOME/bin
-[[ -d "/usr/local/bin" ]] && PATH=/usr/local/bin:$PATH
+[[ -f "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"
 
 ### Custom bin?
 [[ -d "$HOME/bin" ]] && PATH=$PATH:$HOME/bin
