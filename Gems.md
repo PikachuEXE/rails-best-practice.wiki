@@ -34,7 +34,6 @@ Well of course for very small app you can always use `sq3lite`
 ```ruby
 gem 'pg'
 gem 'foreigner'
-gem 'immigrant', group: :development # gem for adding missing foreign keys, run it once a while
 ```
 
 ### Web Server
@@ -168,52 +167,58 @@ end
 ```ruby
 group :test, :development do
   # Testing
-  gem 'rspec-rails'
-  # Show failed test right after running a failed example
-  # Allowing you to interrupt
-  gem 'rspec-instafail'
-  gem 'factory_girl_rails'
-  gem 'capybara'
-  gem 'poltergeist' # JS engine for capybara
-  gem 'time_freeze', group: :test
-  gem 'json_spec' # For handling JSON in spec
+  gem "rspec-rails"
+  gem 'fuubar' # Great RSpec format
+  gem "factory_girl_rails"
+  gem "capybara" # Web Interaction
+  gem "poltergeist" # JS engine for capybara
+  gem "time_freeze" # Freeze! Drop down your weapons!
+  gem "json_spec" # For handling JSON in spec
 
   # Stubbing some web request
-  gem 'fakeweb'
+  gem "fakeweb"
   # DO NOT use webmock, it blocks ALL connections by default and search/worker won't work
-  # gem 'webmock'
+  # gem "webmock"
 
   # Generate fake data
-  # More useful on development
-  # I sometimes generate data by Factory Girl 
-  # If I forgot to remove those data and generate something again
-  # I got uniqueness validation error
+  # More useful on development maybe
+  # Since generated data needs to be deleted manually and people often forget to do that
   gem 'ffaker'
 
-  ## Guard and Spork
+  ## Guard and spork
   gem 'guard'
   gem 'guard-spork'
   gem 'guard-bundler'
   gem 'guard-rspec'
   gem 'guard-livereload'
-  gem 'rack-livereload' # Support 'guard-livereload'
-  gem 'spork', '~> 1.0rc' # Still in RC...
-  # For listening file changes (OSX 10.8)
+  gem 'rack-livereload'
+  gem 'spork', '~> 1.0rc'
+  # For listening file changes
   gem 'rb-fsevent', require: false
   gem 'terminal-notifier-guard'
 
   ## Debugging
   # lets pry
-  gem 'pry-rails'
+  gem "pry-rails"
   # catch emails
-  gem 'mailcatcher'
-  # Detect N+1 queries and unused eager loading
-  gem 'bullet', group: :development
+  gem "mailcatcher"  # so we can use : Then show me the page
+
   # Load .env into ENV
   gem 'dotenv'
+end
 
-  # Tool for converting ERB files to HAML
-  gem 'erb2haml', group: :development
+# Tools
+group :development do
+  # find missing foreign keys
+  gem "immigrant"
 
+  # convert ERB to HAML
+  gem "erb2haml"
+
+  # Detect N+1 queries and unused eager loading
+  gem "bullet"
+
+  # Gives you some footnotes for params, sessions, routes, stuff
+  gem "rails-footnotes", '>= 3.7.5.rc4'
 end
 ```
