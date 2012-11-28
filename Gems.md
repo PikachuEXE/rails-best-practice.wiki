@@ -177,6 +177,14 @@ Or build your convention using RABL
 gem "rocket_pants"
 ```
 
+### A/B Testing
+Let user give their opinion without notice
+```ruby
+# A/B Testing
+gem "split", require: 'split/dashboard'
+gem 'split-analytics', require: 'split/analytics'
+```
+
 ### Rails 3 only
 You probably don't need this soon
 Since it's in Rails 4
