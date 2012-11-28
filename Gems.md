@@ -1,4 +1,4 @@
-## Gemfile
+## `Gemfile`
 ### Source
 No backup -,-
 ```ruby
@@ -45,6 +45,10 @@ The default one is crap :P
 gem 'unicorn'
 gem 'foreman'
 ```
+
+# Background Processing
+gem 'sidekiq'
+gem 'redis'
 
 ### Most app requires Auth
 ```ruby
