@@ -50,6 +50,15 @@ gem 'foreman'
 # Exceptions and Performance (Heroku)
 gem "airbrake"
 gem "newrelic_rpm"
+# Caching
+gem "memcachier" # should be loaded first
+gem "dalli"
+```
+
+### Ruby way of caching? No thanks
+```ruby
+# Caching Module extracted from Rails
+gem "memoist"
 ```
 
 ### Background job might be needed
