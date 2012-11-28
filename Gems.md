@@ -34,7 +34,7 @@ Well of course for very small app you can always use `sq3lite`
 ```ruby
 gem 'pg'
 gem 'foreigner'
-gem 'immigrant' # gem for adding missing foreign keys, run it once a while
+gem 'immigrant', group: :development # gem for adding missing foreign keys, run it once a while
 ```
 
 ### Web Server
