@@ -22,7 +22,7 @@ gem 'addressable', require: "addressable/uri"
 ### Rails
 Cannot build an app without one (Hey this is Rails guide)
 ```ruby
-gem 'rails', '3.2.8'
+gem 'rails', '3.2.9'
 
 # Bundle edge Rails instead:
 # gem 'rails', :git => 'git://github.com/rails/rails.git'
