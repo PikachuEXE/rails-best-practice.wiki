@@ -94,9 +94,18 @@ gem 'jquery-rails-cdn' # Use CDN for distributing jQuery file
 gem 'bourbon'          # Cross-browser style property mixin
 ```
 
+### Cells
+```ruby
 # Cells, Micro VC
 gem "cells"
 gem "actionmailer-with-request" # Required for using cells in action mailer
+```
+
+### Use Ruby to write SQL query
+```ruby
+# ActiveRecord.query in Ruby
+gem "squeel"
+```
 
 ### Form
 I don't see any better solution
