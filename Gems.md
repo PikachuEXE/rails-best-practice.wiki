@@ -154,6 +154,14 @@ gem 'roadie' # Inject CSS into email template as inline CSS
 gem 'i18n-js', '>= 3.0.0.rc3'
 ```
 
+### API
+You can try Grape as well  
+Or build your convention using RABL
+```ruby
+# Build API
+gem "rocket_pants"
+```
+
 ### Rails 3 only
 You probably don't need this soon
 Since it's in Rails 4
