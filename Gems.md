@@ -140,6 +140,14 @@ But that is only because I didn't know it's existense
 gem 'meta-tags', require: 'meta_tags'
 ```
 
+### Searching
+Free:
+```ruby
+# Search
+gem "scoped_search"
+```
+Got money? `Solr` or `ElasticSearch`
+
 ### Email Style
 So you want to style email template using **separate CSS files**  
 but render with **inline style**?
