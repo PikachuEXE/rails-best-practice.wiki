@@ -53,6 +53,14 @@ gem 'sidekiq'
 gem 'redis'
 ```
 
+### Uploads
+```ruby
+# Uploads
+gem 'carrierwave'
+gem 'fog', '>=1.3.1'
+gem 'rmagick'
+```
+
 ### Most app requires Auth
 ```ruby
 # authetication
