@@ -74,15 +74,18 @@ gem 'cancan'
 # gem 'rolify'
 ```
 
-### Now worry about displaying stuff
+### Now worry about Assets & Templates
 ```ruby
-# JS & Templates & CSS
-gem 'coffee-filter' # CoffeeScript inside HAML
-gem 'haml-rails' # HAML instead of ERB
+# Assets & Templates
+# You might not need it, but it enables your app to be cached (by google for example) and still got JS & CSS displayed
+# Also you can setup CloudFront afterwards
+gem 'asset_sync'
+
+gem 'coffee-filter'    # CoffeeScript inside HAML
+gem 'haml-rails'       # HAML instead of ERB
 gem 'jquery-rails'
 gem 'jquery-rails-cdn' # Use CDN for distributing jQuery file
-
-gem 'bourbon' # Cross-browser style property mixin (SASS)
+gem 'bourbon'          # Cross-browser style property mixin
 ```
 
 ### Form
