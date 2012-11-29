@@ -26,7 +26,7 @@ end
 
 group :backend do
 
-  guard 'spork', :rspec_env => { 'RAILS_ENV' => 'test' }, cucumber: false, wait: 30 do
+  guard 'spork', :rspec_env => { 'RAILS_ENV' => 'test' }, cucumber: false, wait: 45 do
     watch('Gemfile')
     watch('Gemfile.lock')
     watch('config/application.rb')
