@@ -1,4 +1,3 @@
-
 ### Rails
 * Creating new Rails App:  
 `rails new --skip-bundle --database=postgresql --skip-test-unit`
@@ -11,3 +10,7 @@
 * `bundle outdated` for listing outdated gems  
 It's useful when you don't want to update too many things  
 Which break things more easily without less trace
+
+### Cells
+Standard way to generate a cell with spec:  
+`rails g cell some_cell some_action -e haml -t rspec`
