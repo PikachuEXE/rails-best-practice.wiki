@@ -1,1 +1,1 @@
-* http://opalrb.org/ for "Write Ruby to generate JS"
+Nothing yet :D
