@@ -1,6 +1,6 @@
 ### Rails
 * Creating new Rails App:  
-`rails new --skip-bundle --database=postgresql --skip-test-unit`
+`rails new APP_NAME --skip-bundle --database=postgresql --skip-test-unit`
 1. You might want to import some gems at startup
 2. PostgreSQL is the best
 3. RSpec > Test Unit
