@@ -1,7 +1,19 @@
-## Why
+## Gem `rubygems-bundler`
+### How
+Simple. Just:
+```
+gem install rubygems-bundler
+gem regenerate_binstubs # only once
+```
+
+You can [read original article here](https://coderwall.com/p/a_8-bw)
+
+
+
+## Old gemset (I no longer use)
+### Why
 Well since bundler is out you can just use `bundle exec rake` to just load your things  
 But if you want to skip a few keystrokes and still want loading faster
-You can use gemset
 
 ### Advantages
 * Less keystrokes
