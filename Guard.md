@@ -26,7 +26,7 @@ end
 
 group :backend do
 
-  guard 'spork', :rspec_env => { 'RAILS_ENV' => 'test' }, cucumber: false, wait: 45 do
+  guard 'spork', :rspec_env => { 'RAILS_ENV' => 'test' }, cucumber: false, wait: 60 do
     watch('Gemfile')
     watch('Gemfile.lock')
     watch('config/application.rb')
@@ -41,7 +41,7 @@ group :backend do
     watch(%r{^lib/(.+)\.rb})                           { |m| "spec/lib/#{m[1]}_spec.rb" }
   end
 
-  guard :rspec, bundler: false, all_on_start: true, all_after_pass: false, keep_failed: false do
+  guard :rspec, bundler: false, all_on_start: false, all_after_pass: false, keep_failed: false do
     watch('spec/spec_helper.rb')                                               { "spec" }
     watch('app/controllers/application_controller.rb')                         { "spec/controllers" }
     watch('config/routes.rb')                                                  { "spec/routing" }
