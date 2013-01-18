@@ -3,9 +3,12 @@ http://biggestfool.tumblr.com/post/24049554541/reminder-secret-token-rb-is-named
 Use something like this:
 ```ruby
 # app/config/initializers/secret_token.rb
-YourApp::Application.config.secret_token = ENV['APP_SECRET_TOKEN']
+if ENV['SECRET_TOKEN'].blank?
+  raise 'SECRET_TOKEN environment variable must be set!'
+end
+YourApp::Application.config.secret_token = ENV['SECRET_TOKEN']
 ```
 Then in `.env` file (Assumed you are using foreman)
 ```
-APP_SECRET_TOKEN='(Any random string, the longer the better)'
+SECRET_TOKEN='(Any random string, the longer the better)'
 ```
