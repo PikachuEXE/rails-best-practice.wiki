@@ -9,9 +9,9 @@ export BUNDLER_EDITOR=subl
 
 ### RVM
 ## Single User
-[[ -f "~/.rvm/scripts/rvm" ]] && source "~/.rvm/scripts/rvm"
+[[ -f ~/.rvm/scripts/rvm ]] && source ~/.rvm/scripts/rvm
 ## Multi User
-[[ -f "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"
+[[ -f /usr/local/rvm/scripts/rvm ]] && source /usr/local/rvm/scripts/rvm
 
 ### Custom bin?
 [[ -d "$HOME/bin" ]] && PATH=$PATH:$HOME/bin
