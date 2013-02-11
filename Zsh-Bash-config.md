@@ -8,6 +8,9 @@ export EDITOR=vim
 export BUNDLER_EDITOR=subl
 
 ### RVM
+## Single User
+[[ -f "~/.rvm/scripts/rvm" ]] && source "~/.rvm/scripts/rvm"
+## Multi User
 [[ -f "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"
 
 ### Custom bin?
