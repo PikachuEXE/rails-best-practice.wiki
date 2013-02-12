@@ -50,7 +50,7 @@ You should read that page now and come back
 
 ## PG setup
 * follow info to start postgres and init the db  
-`initdb /usr/local/var/postgres`  
+`initdb /usr/local/var/postgres -E 'UTF-8'`  
 
 * If folder already exists just  
 `sudo rm -rf /usr/local/var/postgres`  
@@ -70,7 +70,7 @@ You should read that page now and come back
 ### Global config
 You can do these by CUI or GUI
 * `git config --global user.name "pikachuexe"`  
-* `git config --global user.email "pika@chu.exe"`  
+* `git config --global user.email "pikachuexe@gmail.com"`  
 You can only do this through CUI (with git from homebrew)  
 * `git config --global credential.helper osxkeychain` (This is for https)
 
