@@ -13,5 +13,5 @@ Which one is better? Not sure
 This is also some SSL problem that might related to the problem above  
 Just use `bundler-1.3.0.pre-7` by:  
 `gem install bundler -v 1.3.0.pre.7`
-### 2. Or just change the soruce to HTTP version
+### 2. Or just change the source to HTTP version
 `source 'http://rubygems.org'`
