@@ -1,7 +1,11 @@
 ## OpenSSL Library problem
 The one bundled with OSX is too old  
 Need to use `homebrew` to install a new one:  
-[Short Gist for that](https://gist.github.com/jfirebaugh/4007524)
+[Short Gist for that](https://gist.github.com/jfirebaugh/4007524)  
+Update: RVM should take care of it now, try the default install command
+
+## Download Certificate
+https://gist.github.com/mislav/5026283
 
 ## Bundler
 Problem:  
