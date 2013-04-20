@@ -2,7 +2,7 @@
 * You actually just need the **XCode Command Line Tools**  
 But the easiest way to download it is by installing **XCode**  
 * There might be some links for **Command Line Tools** only  
-Google it
+Google it, or just try http://developer.apple.com/downloads
 
 ## RVM
 Go [Official website](https://rvm.io/) for installation instruction  
@@ -29,6 +29,8 @@ You should read that page now and come back
 ### Optional, but why not
 `brew install bash-completion`
 
+### Or just use Zsh
+
 ## OSX 10.8
 ### 1. Install XQuartz
 * This will be needed for a few packages, as X11 is no longer included in OSX.
@@ -45,7 +47,9 @@ You should read that page now and come back
 ## Use Homebrew to install things
 * `brew update` (update formula)  
 * `brew install git`
-* `brew install imagemagick`
+* `brew install mongodb`
+* `brew install redis`
+* `brew install sqlite`
 * `brew install postgresql` *Additional config required (see below)
 
 ## PG setup
@@ -57,7 +61,7 @@ You should read that page now and come back
 
 * then make sure PostgreSQL load on startup  
 1. `mkdir -p ~/Library/LaunchAgents`  
-2. `cp /usr/local/Cellar/postgresql/**version**/homebrew.mxcl.postgresql.plist ~/Library/LaunchAgents/`  
+2. `ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LaunchAgents`  
 3. `launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist`
 
 **Now go set the `client_min_messages` to warning, to avoid log spam. But actually I don't care**
