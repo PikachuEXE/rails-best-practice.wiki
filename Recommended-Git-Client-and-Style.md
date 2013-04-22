@@ -21,3 +21,4 @@ This should (again just "I think") make the log easier to read
 - `!` for bug fixes
 - `^` for external dependency update (For Rails it's gems most of the time, and JS plugins sometimes)
 - `$` for refactor
+- `~` for comment/style/whitespaces change only
