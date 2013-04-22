@@ -10,5 +10,5 @@ YourApp::Application.config.secret_token = ENV['SECRET_TOKEN']
 ```
 Then in `.env` file (Assumed you are using foreman)
 ```
-SECRET_TOKEN='(Any random string, the longer the better)'
+SECRET_TOKEN='(Any random string, the longer the better, try to use bundle exec rake secret)'
 ```
