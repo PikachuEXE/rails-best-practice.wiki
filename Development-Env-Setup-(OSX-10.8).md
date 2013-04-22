@@ -23,13 +23,11 @@ You should read that page now and come back
 
 * Run `brew doctor` again to ensure it's done!
 
-* Make folder for LaunchAgent (Just do it)  
-`mkdir /usr/local/Cellar`
-
-### Optional, but why not
-`brew install bash-completion`
-
-### Or just use Zsh
+### Commandline Auto-Completion
+`brew install bash-completion`  
+or  
+Install [Oh my zsh](https://github.com/robbyrussell/oh-my-zsh)  
+And use [[Zsh Bash config]]
 
 ## OSX 10.8
 ### 1. Install XQuartz
@@ -88,6 +86,6 @@ You can only do this through CUI (with git from homebrew)
 ### Get the database running…
 
 * `cp database.yml.example database.yml`
-* added `host: localhost` to database.yml 
 * `rake db:create`
 * `rake db:migrate`
+* `rake test:prepare`
