@@ -13,7 +13,7 @@ source "https://rubygems.org"
 ### Specify Ruby version
 You know we can specify ruby version with new version of bundler? (>= 1.2 I think)
 ```ruby
-ruby '1.9.3'
+ruby '2.0.0'
 ```
 Just add this line then it's done
 
@@ -26,7 +26,9 @@ gem 'addressable', require: "addressable/uri"
 ### Rails
 Cannot build an app without one (Hey this is Rails guide)
 ```ruby
-gem 'rails', '3.2.9'
+gem 'rails', '3.2.12'
+# Rails 4 Backport
+gem 'strong_parameters', github: 'rails/strong_parameters'
 
 # Bundle edge Rails instead:
 # gem 'rails', :git => 'git://github.com/rails/rails.git'
@@ -36,8 +38,12 @@ gem 'rails', '3.2.9'
 Heroku use PG, and it's really great actually  
 Well of course for very small app you can always use `sq3lite`
 ```ruby
+# PostgreSQL for sure
 gem 'pg'
+# Support for managing foreign key constraints
 gem 'foreigner'
+# Find missing foreign keys constraints
+gem 'immigrant', group: :development
 ```
 
 ### Web Server
@@ -49,27 +55,59 @@ gem 'unicorn'
 gem 'foreman'
 ```
 
-### Heroku stuff
+### Caching
 ```ruby
-# Exceptions and Performance (Heroku)
-gem "airbrake"
-gem "newrelic_rpm"
-# Caching
-gem "memcachier" # should be loaded first
-gem "dalli"
+# Sets the memcached environment variables
+# Should be loaded before `dalli`
+gem 'memcachier'
+# New cache store, default for Rails 4
+gem 'dalli'
+# New partial template caching method for Rails 4
+gem 'cache_digests'
+# Caching items in a collection
+# Also works with `cache_digests`
+gem 'multi_fetch_fragments'
+# Memorize the returned value of methods
+# Good for method with expensive calculation
+gem 'memoist'
 ```
 
-### Ruby way of caching? No thanks
+### App config
 ```ruby
-# Caching Module extracted from Rails
-gem "memoist"
+gem 'settingslogic'
+```
+
+### ActiveRecord extensions
+```ruby
+# ActiveRecord.query in Ruby
+gem 'squeel'
+# Case insensitive `where` for ActiveRecord
+gem 'where_lower'
+# Getting Record with friendly ID
+gem 'friendly_id'
+```
+
+### Authentication, Authorization, Roles, etc
+```ruby
+gem 'devise'
+gem 'cancan'
+gem 'easy_roles'
+gem 'omniauth-facebook'
+gem 'omniauth-linkedin'
+```
+
+### API wrappers
+```ruby
+# Facebook API wrapper
+gem 'koala'
+gem 'xmpp4r_facebook' # send Facebook chat message
+# LinkedIn API wrapper
+gem 'linkedin'
 ```
 
 ### Background job might be needed
 ```ruby
-# Background Processing
 gem 'sidekiq'
-gem 'redis'
 ```
 
 ### Uploads
@@ -77,133 +115,107 @@ gem 'redis'
 # Uploads
 gem 'carrierwave'
 gem 'fog', '>=1.3.1'
-gem 'rmagick'
+gem 'mini_magick'
 ```
 
-### Google Analytics
-Why embed your own JS when someone does it already?  
+### Template
 ```ruby
-# Enable Google analytics without custom JS
-gem 'rack-google-analytics'
+gem 'haml-rails'
+# Create links from text
+gem 'rails_autolink'
+
+## Cells, Micro VC
+gem 'cells'
+gem 'rspec-cells', group: :test
+# Required for using cells in action mailer
+# Commented since it jams mail preview and we are not using cells in mailer yet
+#gem 'actionmailer-with-request'
 ```
 
-### Most app requires Auth
+### Forms
 ```ruby
-# authetication
-gem 'devise'
-
-# authorization
-gem 'cancan'
-# Use roles for even easier management (optional, only if you want multi-roles)
-# gem 'easy_roles'
-# or
-# gem 'rolify'
-```
-
-### Now worry about Assets & Templates
-```ruby
-# Assets & Templates
-# You might not need it, but it enables your app to be cached (by google for example) and still got JS & CSS displayed
-# Also you can setup CloudFront afterwards
-gem 'asset_sync'
-
-gem 'coffee-filter'    # CoffeeScript inside HAML
-gem 'haml-rails'       # HAML instead of ERB
-gem 'jquery-rails'
-gem 'jquery-rails-cdn' # Use CDN for distributing jQuery file
-gem 'bourbon'          # Cross-browser style property mixin
-```
-
-### Cells
-```ruby
-# Cells, Micro VC
-gem "cells"
-gem "actionmailer-with-request" # Required for using cells in action mailer
-```
-
-### Use Ruby to write SQL query
-```ruby
-# ActiveRecord.query in Ruby
-gem "squeel"
-```
-
-### Form
-I don't see any better solution
-```ruby
-# forms
 gem 'simple_form'
-# extension
-gem 'simple_form_fancy_uploads' # There might be better extensions, explore regularly
 ```
 
-### Paagination
+### Pagination
 ```ruby
-# Pagination
 gem 'kaminari'
 ```
 
-### Meta data
-You know, like title, other meta tags inside head section  
-I used to use helpers in my old projects  
-But that is only because I didn't know it's existense
+### Metadata
 ```ruby
-# meta tags handling inside html head
 gem 'meta-tags', require: 'meta_tags'
 ```
 
-### Searching
-Free:
+### JS & CSS
 ```ruby
-# Search
-gem "scoped_search"
-```
-Got money? `Solr` or `ElasticSearch`
-
-### Email Style
-So you want to style email template using **separate CSS files**  
-but render with **inline style**?
-```ruby
-# Email Style
-gem 'roadie' # Inject CSS into email template as inline CSS
+gem 'asset_sync'
+gem 'jquery-rails'
+gem 'jquery-ui-rails'
+# Use CDN for delivering jQuery file
+gem 'jquery-rails-cdn'
 ```
 
-### I18n
+### JS Internationalisation
 ```ruby
-# Internationalisation (I18n) for JS
 gem 'i18n-js', '>= 3.0.0.rc3'
 ```
 
-### API
-You can try Grape as well  
-Or build your convention using RABL
+### Email
 ```ruby
-# Build API
-gem "rocket_pants"
+# Inject CSS into email template as inline CSS
+gem 'roadie'
+```
+
+### Administration
+```ruby
+gem 'rails_admin'
+```
+
+### Build API
+```ruby
+gem 'rocket_pants'
+```
+
+### Searching
+```ruby
+gem 'scoped_search'
+```
+
+### Scheduled Tasks
+```ruby
+gem 'clockwork'
+```
+
+## JS plugins as gems
+```ruby
+# Modernizr
+gem 'modernizr'
+# Show time in JS
+gem 'rails-timeago'
+# underscore
+gem 'underscore-rails'
+# RubyJS
+gem 'rubyjs-rails'
+# Noty, a jQuery Notification Plugin
+gem 'noty-rails'
 ```
 
 ### A/B Testing
 Let user give their opinion without notice
 ```ruby
-# A/B Testing
 gem "split", require: 'split/dashboard'
-gem 'split-analytics', require: 'split/analytics'
 ```
 
-### Rails 3 only
-You probably don't need this soon
-Since it's in Rails 4
+### Enable Google analytics without custom JS
 ```ruby
-# template caching from rails 4
-gem 'cache_digests'
+gem 'rack-google-analytics'
 ```
 
-### Site Management
+### Exceptions and Performance
 ```ruby
-# Very basic admin panel
-gem 'rails_admin'
-# There is another one which is more customizable: 
-# gem 'activeadmin'
-# But this will do for early stage
+gem 'airbrake'
+gem 'newrelic_rpm'
 ```
 
 ### Asset Group
@@ -211,19 +223,24 @@ gem 'rails_admin'
 # Gems used only for assets and not required
 # in production environments by default.
 group :assets do
+  gem 'sprockets', '2.2.2.backport1'
   gem 'sass-rails'
   gem 'coffee-rails'
   # Bootstrap SASS version
   gem 'bootstrap-sass'
-
   # Font Awesome, display icon with ease
   gem 'font-awesome-sass-rails'
+
+  # Compass for Rails
+  gem 'compass-rails'
+
+  # Cross-browser style property mixin
+  gem 'bourbon'
 
   # See https://github.com/sstephenson/execjs#readme for more supported runtimes
   # gem 'therubyracer', platforms: :ruby
 
-  # Oh the version is to prevent some gem requiring some old uglifier
-  gem 'uglifier', '>= 1.0.3'
+  gem 'uglifier'
 end
 ```
 
@@ -231,14 +248,14 @@ end
 ```ruby
 group :test, :development do
   # Testing
-  gem "rspec-rails"
-  gem "rspec-cells"
-  gem 'fuubar' # Great RSpec format
-  gem "factory_girl_rails"
-  gem "capybara" # Web Interaction
-  gem "poltergeist" # JS engine for capybara
-  gem "time_freeze" # Freeze! Drop down your weapons!
-  gem "json_spec" # For handling JSON in spec
+  gem 'rspec-rails'
+  gem 'fuubar', group: :test
+  gem 'capybara', group: :test
+  gem 'poltergeist', group: :test # JS engine for capybara
+  gem 'time_freeze', group: :test
+  gem 'json_spec', group: :test # For handling JSON in spec
+  gem 'shoulda-matchers', group: :test # More Rails matchers
+  gem 'rspec-given', group: :test # Given/When/Then
 
   # Stubbing some web request
   gem "fakeweb"
@@ -246,9 +263,8 @@ group :test, :development do
   # gem "webmock"
 
   # Generate fake data
-  # More useful on development maybe
-  # Since generated data needs to be deleted manually and people often forget to do that
   gem 'ffaker'
+  gem 'factory_girl_rails'
 
   ## Guard and spork
   gem 'guard'
@@ -265,25 +281,43 @@ group :test, :development do
   ## Debugging
   # lets pry
   gem "pry-rails"
-  # catch emails
-  gem "mailcatcher"  # so we can use : Then show me the page
 
   # Load .env into ENV
-  gem 'dotenv'
+  gem 'dotenv-rails'
 end
 
 # Tools
 group :development do
-  # find missing foreign keys
-  gem "immigrant"
-
   # convert ERB to HAML
-  gem "erb2haml"
+  gem 'erb2haml'
 
   # Detect N+1 queries and unused eager loading
-  gem "bullet"
+  gem 'bullet'
 
   # Gives you some footnotes for params, sessions, routes, stuff
-  gem "rails-footnotes", '>= 3.7.5.rc4'
+  gem 'rails-footnotes'
+
+  # catch emails
+  # Since it has dependency with bundled gems and has no integration with the app
+  # Please just use `gem install`
+  # gem "mailcatcher"
+
+  # Disable annoying asset served messages
+  gem 'quiet_assets'
+
+  # Much better error page
+  gem 'better_errors'
+  gem 'binding_of_caller'
+
+  # See Routes without `rake routes`
+  gem 'sextant'
+
+  # For Rails Panel
+  # https://github.com/dejan/rails_panel
+  gem 'meta_request'
 end
+
+# Since this is also loaded on production, cannot put it inside dev and test group
+# Render emails like a webpage
+gem "mail_view"
 ```
