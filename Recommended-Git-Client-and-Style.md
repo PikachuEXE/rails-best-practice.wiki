@@ -11,6 +11,9 @@ Sure you still need console sometimes for development using git or force push (r
 [Here is the article](http://nvie.com/posts/a-successful-git-branching-model/)  
 For short it is a tool for applying the branching model to keep branches clearer
 
+The spirit is to name branches under *folders*  
+Like `feature/mail/weekly-summary` or `upgrade/rails4`
+
 
 ## Commit Style (completely personal opinion)
 Add these symbols with a space to the beginning of each line in commit message  
