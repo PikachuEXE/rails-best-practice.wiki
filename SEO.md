@@ -43,3 +43,41 @@ Disallow: /
 
 <%- end -%>
 ```
+with route:
+```ruby
+get "robots" => "sitemap#robots"
+```
+
+### Sitemap
+Template:
+```builder
+xml.instruct!
+xml.urlset(
+    'xmlns'.to_sym => "http://www.sitemaps.org/schemas/sitemap/0.9",
+    'xmlns:image'.to_sym => "http://www.google.com/schemas/sitemap-image/1.1",
+) do
+
+  ### Public pages like homepage, FAQ, policy
+  # Except homepage should be updated hourly to grab the figure, other pages should update daily
+  xml.url do
+    xml.loc root_url
+    xml.changefreq("daily")
+  end
+
+  ### Resource pages
+  ## index
+  # xml.url do
+  #   xml.loc resources_url
+  #   xml.changefreq("daily") # or hourly
+  # end
+
+  ## for each resource item
+  # Resource.find_each do |job|
+  #   xml.url do
+  #     xml.loc resource_url(resource)
+  #     xml.changefreq("daily")
+  #     xml.lastmod resource.updated_at.to_date.to_s(:db)
+  #   end
+  # end
+end
+```
