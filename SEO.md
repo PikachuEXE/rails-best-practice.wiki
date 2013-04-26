@@ -43,10 +43,6 @@ Disallow: /
 
 <%- end -%>
 ```
-with route:
-```ruby
-get "robots" => "sitemap#robots"
-```
 
 ### Sitemap
 Template:
@@ -80,4 +76,10 @@ xml.urlset(
   #   end
   # end
 end
+```
+
+### Route
+```ruby
+resource :sitemap, controller: "sitemap", only: :show
+get "robots" => "sitemap#robots"
 ```
