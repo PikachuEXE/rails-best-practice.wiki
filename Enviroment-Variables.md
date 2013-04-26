@@ -12,7 +12,7 @@ SKIP_RAILS_ADMIN_INITIALIZER=false
 ```
 
 ### Secret Token (for generating cookie)
-http://biggestfool.tumblr.com/post/24049554541/reminder-secret-token-rb-is-named-so-for-a-reason
+http://biggestfool.tumblr.com/post/24049554541/reminder-secret-token-rb-is-named-so-for-a-reason  
 Use something like this:
 ```ruby
 # app/config/initializers/secret_token.rb
@@ -50,4 +50,11 @@ S3_BUCKET=appname-development
 
 # Serve assets via CloudFront
 # ASSET_HOST="d109sajjdoi.cloudfront.net"
+```
+
+### Airbrake + [Errbit](https://github.com/errbit/errbit)
+```
+# Airbrake
+# Staging and Production should have different API keys
+AIRBRAKE_API_KEY=asdas98979dsiauh909idsaiu
 ```
