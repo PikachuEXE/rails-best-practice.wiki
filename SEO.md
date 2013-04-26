@@ -12,5 +12,34 @@ Copy and paste in the following test cases.
 # Base
 http://host.com
 
+
 ### Should not work
+
+# Something dangerous
 http://host.com/users/auth/facebook
+```
+
+And here is the starter template:
+```erb
+User-Agent: *
+
+<%- if Rails.env.production? -%>
+
+# Auth
+Disallow: /sign_
+Disallow: /users/auth
+Disallow: /users/sign_
+
+# Everything related to the user himself
+Disallow: /my/*
+
+# Sitemap
+Sitemap: /sitemap.xml
+
+<%- else -%>
+
+# nothing should be indexed
+Disallow: /
+
+<%- end -%>
+```
