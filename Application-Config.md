@@ -152,3 +152,86 @@ config.generators.fixture_replacement :factory_girl, dir: 'spec/factories'
   # Disable Roadie (mail CSS inject which is slow)
   config.roadie.enabled = false
 ```
+
+## `production.rb`
+### Class Caching
+```ruby
+  # Code is not reloaded between requests.
+  config.cache_classes = true
+
+  # Eager load code on boot. This eager loads most of Rails and
+  # your application in memory, allowing both thread web servers
+  # and those relying on copy on write to perform better.
+  # Rake tasks automatically ignore this option for performance.
+  config.eager_load = true
+```
+
+### Assets
+```ruby
+  # Disable Rails's static asset server (Apache or nginx will already do this)
+  config.serve_static_assets = false
+
+  # Compress JavaScripts and CSS
+  config.assets.compress = true
+
+  # Don't fallback to assets pipeline if a precompiled asset is missed
+  config.assets.compile = false
+
+  # Generate digests for assets URLs
+  config.assets.digest = true
+
+  # serve assets from aws
+  if ENV["ASSET_HOST"].present?
+    config.action_controller.asset_host = "//#{ENV["ASSET_HOST"]}"
+    config.action_mailer.asset_host = config.action_controller.asset_host
+  end
+
+  # Defaults to nil and saved in location specified by config.assets.prefix
+  # config.assets.manifest = YOUR_PATH
+```
+
+### Logging
+```ruby
+  # Set to :debug to see everything in the log.
+  config.log_level = :info
+
+  # Prepend all log lines with the following tags
+  # config.log_tags = [ :subdomain, :uuid ]
+
+  # Use a different logger for distributed setups
+  # config.logger = ActiveSupport::TaggedLogging.new(SyslogLogger.new)
+
+  # Disable automatic flushing of the log to improve performance.
+  # config.autoflush_log = false
+
+  # Use default logging formatter so that PID and timestamp are not suppressed.
+  config.log_formatter = ::Logger::Formatter.new
+```
+
+### Caching
+Dalli FTW
+```ruby
+  # Use a different cache store in production
+  config.cache_store = :dalli_store
+```
+
+### Email
+```ruby
+  # we send via mandrill smtp
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    port:           '587',
+    address:        'smtp.sendgrid.net',
+    user_name:      ENV['SENDGRID_USERNAME'],
+    password:       ENV['SENDGRID_PASSWORD'],
+    domain:         'heroku.com',
+    authentication: :plain,
+  }
+  config.action_mailer.default_url_options = {
+    host: 'www.refer.me'
+  }
+  # Disable delivery errors, bad email addresses will be ignored
+  config.action_mailer.raise_delivery_errors = false
+  config.action_mailer.perform_deliveries = true
+  config.action_mailer.default charset: "utf-8"
+```
