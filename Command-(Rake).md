@@ -10,6 +10,8 @@
 `rake db:migrate:status`
 * Prepare DB for test (will use schema.rb)  
 `rake test:prepare`
+* Common:
+`rake db:migrate && rake db:migrate:redo && rake test:prepare`
 
 ### Route
 `rake routes`
