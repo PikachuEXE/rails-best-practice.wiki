@@ -1,11 +1,13 @@
 ### Summary
-- You add the XML document as the cors subresource to the bucket. 
+- You add the XML document as the `cors` subresource to the bucket. 
 ```
-<AllowedOrigin>*</AllowedOrigin>
-<AllowedMethod>GET</AllowedMethod>
-<MaxAgeSeconds>3000</MaxAgeSeconds>
-<AllowedHeader>Content-*</AllowedHeader>
-<AllowedHeader>Host</AllowedHeader>
+<CORSConfiguration>
+ <CORSRule>
+   <AllowedOrigin>*</AllowedOrigin>
+   <AllowedMethod>GET</AllowedMethod>
+   <MaxAgeSeconds>3600</MaxAgeSeconds>
+ </CORSRule>
+</CORSConfiguration>
 ```
 
 ### Reference
