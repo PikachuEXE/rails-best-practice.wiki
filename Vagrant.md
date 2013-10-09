@@ -8,3 +8,5 @@ $ sudo su
 $ vim ~/.ssh/authorized_keys # (or nano, or whatever editor)
 # Paste key
 ```
+
+If you have added password before, you can remove by `passwd -l root`
