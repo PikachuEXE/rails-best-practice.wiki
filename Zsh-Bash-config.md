@@ -9,23 +9,23 @@ export BUNDLER_EDITOR=subl
 
 ### RVM
 ## Single User
-[[ -f ~/.rvm/scripts/rvm ]] && source ~/.rvm/scripts/rvm
 ## Multi User
-[[ -f /usr/local/rvm/scripts/rvm ]] && source /usr/local/rvm/scripts/rvm
 
 ### Custom bin?
-[[ -d "$HOME/bin" ]] && PATH=$PATH:$HOME/bin
+[[ -d "$HOME/bin" ]] && export PATH=$PATH:$HOME/bin
+
+### binary within project
+export PATH=$PATH:bin
 
 ### Homebrew
 # Put homebrew things before system things
-[[ -d "/usr/local/bin" ]] && PATH=/usr/local/bin:$PATH
+[[ -d "/usr/local/bin" ]] && export PATH=/usr/local/bin:$PATH
 
 ### Heroku
-export PATH=/usr/local/heroku/bin:$PATH
-```
-Since you want to run `sudo` you should set its owner:
-```
-sudo chown -v root .profile  
+export PATH=$PATH:/usr/local/heroku/bin
+
+### SSL
+export SSL_CERT_FILE=/usr/local/etc/openssl/cert.pem
 ```
 
 ### Setup `.zshrc`
