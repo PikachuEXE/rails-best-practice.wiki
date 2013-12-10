@@ -14,8 +14,8 @@ export BUNDLER_EDITOR=subl
 ### Custom bin?
 [[ -d "$HOME/bin" ]] && export PATH=$PATH:$HOME/bin
 
-### binary within project
-export PATH=$PATH:bin
+### Project Specific Binstubs
+export PATH="./bin:$PATH"
 
 ### Homebrew
 # Put homebrew things before system things
@@ -65,7 +65,7 @@ DISABLE_AUTO_TITLE="true"
 # Which plugins would you like to load? (plugins can be found in ~/.oh-my-zsh/plugins/*)
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
-plugins=(osx rails3 git ruby brew bundler heroku)
+plugins=(osx rails git ruby brew bundler heroku)
 
 source $ZSH/oh-my-zsh.sh
 
