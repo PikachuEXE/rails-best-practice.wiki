@@ -4,12 +4,17 @@ OSX terminal run .bash_profile on every new window
 ### Setup `.profile`
 This is common for all shells like `bash` and `zsh`
 ```
+
+export PGHOST=localhost
+
 export EDITOR=vim
 export BUNDLER_EDITOR=subl
 
 ### RVM
 ## Single User
+[[ -f "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm"
 ## Multi User
+[[ -f "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"
 
 ### Custom bin?
 [[ -d "$HOME/bin" ]] && export PATH=$PATH:$HOME/bin
