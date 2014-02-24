@@ -23,3 +23,15 @@
 ```
 Note: `2592000 seconds` = `30 days`
 Also see [this doc](http://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETcors.html) to see what `MaxAgeSeconds` value should be set
+
+
+### Workaround for CloudFront
+- [How to only redirect some requests to other servers](http://stackoverflow.com/questions/19006305/firefox-does-not-render-fonts-from-cloudfront)
+- [How to serve CORS from Rails](https://github.com/cyu/rack-cors)
+
+**Some possible issues when using the gem**
+- https://github.com/cyu/rack-cors/issues/32
+- http://www.dougwaltman.com/blog/getting-cors-working-in-ruby-on-rails
+
+
+Test with http://stackoverflow.com/questions/12173990/how-can-you-debug-a-cors-request-with-curl
