@@ -11,7 +11,7 @@
     <CORSRule>
         <AllowedOrigin>*</AllowedOrigin>
         <AllowedMethod>GET</AllowedMethod>
-        <MaxAgeSeconds>3000</MaxAgeSeconds>
+        <MaxAgeSeconds>2592000</MaxAgeSeconds>
         <AllowedHeader>*</AllowedHeader>
         <ExposeHeader>Content-Length</ExposeHeader>
         <ExposeHeader>Date</ExposeHeader>
@@ -21,3 +21,5 @@
     </CORSRule>
 </CORSConfiguration>
 ```
+Note: `2592000 seconds` = `30 days`
+Also see [this doc](http://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETcors.html) to see what `MaxAgeSeconds` value should be set
