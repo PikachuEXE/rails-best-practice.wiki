@@ -34,4 +34,8 @@ Also see [this doc](http://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGET
 - http://www.dougwaltman.com/blog/getting-cors-working-in-ruby-on-rails
 
 
-Test with http://stackoverflow.com/questions/12173990/how-can-you-debug-a-cors-request-with-curl
+Test with http://stackoverflow.com/questions/12173990/how-can-you-debug-a-cors-request-with-curl  
+Example command for testing:
+```
+curl -I -H "Origin: http://localhost.com" http://localhost:3000/assets/fontawesome-webfont.woff
+```
