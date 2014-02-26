@@ -39,3 +39,9 @@ Example command for testing:
 ```
 curl -I -H "Origin: http://localhost.com" http://localhost:3000/assets/fontawesome-webfont.woff
 ```
+
+
+### Moving files across accounts (rare)
+**The owner issue**
+- http://bytesofpi.com/post/24646811238/making-files-public-in-amazon-s3-and-the-owner-problem
+- http://stackoverflow.com/questions/9264062/how-can-i-make-a-s3-bucket-public-the-amazon-example-policy-doesnt-work
