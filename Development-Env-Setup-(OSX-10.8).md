@@ -45,12 +45,28 @@ And use [[Zsh Bash config]]
 ## Use Homebrew to install things
 * `brew update` (update formula)  
 * `brew install git`
-* `brew install mongodb`
 * `brew install redis`
+* `brew install memcached`
 * `brew install sqlite`
 * `brew install postgresql` *Additional config required (see below)
 
+Might have something missing in the above list, so I put everything here: (2014-03-31)
+```
+advancecomp		fontforge		git			imagemagick		libevent		libtool			mysql			pcre			snowcrash
+apple-gcc42		freetype		glib			intltool		libffi			libwmf			openexr			pixman			sqlite
+atk			gd			go			jasper			libgpg-error		libxml2			openssl			pkg-config		ttfautohint
+autoconf		gdbm			gobject-introspection	jbig2dec		libksba			libxslt			openssl-osx-ca		pngcrush		webp
+automake		gdk-pixbuf		gtk+			jhead			liblqr			libyaml			openssl098		postgresql		wget
+cairo			gettext			harfbuzz		jpeg			libpng			little-cms		optipng			readline		xz
+curl-ca-bundle		ghostscript		icu4c			jpegoptim		librsvg			little-cms2		ossp-uuid		redis			zsh
+fontconfig		gifsicle		ilmbase			libcroco		libtiff			memcached		pango			scons
+```
+
 ## PG setup
+I write these based on `brew info postgresql`  
+Try those written in `brew info postgresql` first  
+
+### Might be outdated, try those written in `brew info postgresql` first!
 * follow info to start postgres and init the db  
 `initdb /usr/local/var/postgres -E 'UTF-8'`  
 
@@ -70,7 +86,8 @@ And use [[Zsh Bash config]]
 ## Git Setup
 
 ### Global config
-You can do these by CUI or GUI
+You can do these by CUI or GUI  
+These are examples, don't brainlessly **copy & paste**  
 * `git config --global user.name "pikachuexe"`  
 * `git config --global user.email "pikachuexe@gmail.com"`  
 You can only do this through CUI (with git from homebrew)  
@@ -81,11 +98,13 @@ You can only do this through CUI (with git from homebrew)
 
 ### GUI
 **I recommend [SourceTree](http://www.sourcetreeapp.com/) for Git GUI**  
-**You just need to register (Free) to use it forever**
+**You just need to register (Free) to use it forever**  
 
-### Get the database running…
+### Get the app running…
 
-* `cp database.yml.example database.yml`
+* `cd <path-to-project>`
+* `cp .env.example .env`
+* `cp config/database.yml.example config/database.yml`
 * `rake db:create`
 * `rake db:migrate`
 * `rake test:prepare`
