@@ -33,7 +33,7 @@ And use [[Zsh Bash config]]
 ### 1. Install XQuartz
 * This will be needed for a few packages, as X11 is no longer included in OSX.
 * http://xquartz.macosforge.org/landing/
-* Install the latest version (currently http://xquartz.macosforge.org/downloads/SL/XQuartz-2.7.4.dmg)
+* Install the latest version (currently http://xquartz.macosforge.org/downloads/SL/XQuartz-2.7.5.dmg)
 * You can try to ignore this and see what fails
 
 ### 2. Install GCC
