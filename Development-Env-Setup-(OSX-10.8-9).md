@@ -108,3 +108,8 @@ You can only do this through CUI (with git from homebrew)
 * `rake db:create`
 * `rake db:migrate`
 * `rake test:prepare`
+
+## More Dev tools
+[Gas Mask](http://www.clockwise.ee/gasmask/) for changing hosts on OSX easily
+[Lingon](http://lingon.en.softonic.com/mac) for managing launching agents
+[atMonitor](http://www.atpurpose.com/atMonitor/) for monitoring local processes
