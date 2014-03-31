@@ -103,7 +103,7 @@ You can only do this through CUI (with git from homebrew)
 ### Get the app running…
 
 * `cd <path-to-project>`
-* `cp .env.example .env`
+* `cp .env.example .env` ([`dotenv`](https://github.com/PikachuEXE/rails-best-practice/wiki/Development-Env-Setup-%28OSX-10.8%29))
 * `cp config/database.yml.example config/database.yml`
 * `rake db:create`
 * `rake db:migrate`
