@@ -7,10 +7,7 @@ The reason I choose SourceTree:
 
 Sure you still need console sometimes for development using git or force push (rarely)
 
-## Git Flow
-[Here is the article](http://nvie.com/posts/a-successful-git-branching-model/)  
-For short it is a tool for applying the branching model to keep branches clearer
-
+## Branch Naming Convention
 The spirit is to name branches under *folders*  
 Like `feature/mail/weekly-summary` or `upgrade/rails4`
 
