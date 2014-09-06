@@ -56,6 +56,9 @@ Note: You will need some packages before installing MRI, which better be install
 ## PG setup
 Check `brew info postgresql`  
 
+### Set the default encoding to UTF-8
+http://stackoverflow.com/questions/16736891/pgerror-error-new-encoding-utf8-is-incompatible
+
 ### If you don't have `Role does not exist` error
 http://stackoverflow.com/questions/8639424/role-does-not-exist-and-unable-to-create-database-when-using-postgresql
 
