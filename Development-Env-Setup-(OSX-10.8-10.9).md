@@ -4,8 +4,11 @@ But the easiest way to download it is by installing **XCode**
 * There might be some links for **Command Line Tools** only  
 Google it, or just try http://developer.apple.com/downloads
 
-## RVM
-Go [Official website](https://rvm.io/) for installation instruction
+### Console Setup
+`brew install bash-completion`  
+or  
+Install [Oh my zsh](https://github.com/robbyrussell/oh-my-zsh)  
+And use [[Zsh Bash config]]
 
 ## Homebrew
 ### magic incantation for brew  
@@ -21,13 +24,9 @@ You should read that page now and come back
 
 * Run `brew doctor` again to ensure it's done!
 
-### Console Setup
-`brew install bash-completion`  
-or  
-Install [Oh my zsh](https://github.com/robbyrussell/oh-my-zsh)  
-And use [[Zsh Bash config]]
-
 ## Use Homebrew to install things
+* `brew tap homebrew/versions` (from `https://github.com/Homebrew/homebrew-versions`)
+  Useful for some missing packages like `gcc48`
 * `brew update` (update formula)  
 * `brew install imagemagick`
 * `brew install git`
@@ -48,6 +47,11 @@ automake ghostscript ilmbase libevent libwmf nginx pcre snowcrash
 cairo gifsicle imagemagick libffi libxml2 openexr pixman sqlite
 fontconfig git intltool libgpg-error libxslt openssl pkg-config ttfautohint
 ```
+
+## RVM
+Go [Official website](https://rvm.io/) for installation instruction  
+Note: You will need some packages before installing MRI, which better be install through homebrew, such as:
+- gcc48
 
 ## PG setup
 Check `brew info postgresql`  
@@ -84,7 +88,6 @@ You can only do this through CUI (with git from homebrew)
 * `cp config/database.yml.example config/database.yml`
 * `rake db:create`
 * `rake db:migrate && rake test:prepare`
-* `rake test:prepare`
 
 ## More Dev tools
 - [Gas Mask](http://www.clockwise.ee/gasmask/) for changing hosts on OSX easily
