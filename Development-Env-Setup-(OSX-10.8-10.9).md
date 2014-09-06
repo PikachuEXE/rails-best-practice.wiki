@@ -48,22 +48,12 @@ fontconfig git intltool libgpg-error libxslt openssl pkg-config ttfautohint
 ```
 
 ## PG setup
-I write these based on `brew info postgresql`  
-Try those written in `brew info postgresql` first  
+Check `brew info postgresql`  
 
-### Might be outdated, try those written in `brew info postgresql` first!
-* follow info to start postgres and init the db  
-`initdb /usr/local/var/postgres -E 'UTF-8'`  
+# If you don't have `Role does not exist` error
+http://stackoverflow.com/questions/8639424/role-does-not-exist-and-unable-to-create-database-when-using-postgresql
 
-* If folder already exists just  
-`sudo rm -rf /usr/local/var/postgres`  
-
-* then make sure PostgreSQL load on startup  
-1. `mkdir -p ~/Library/LaunchAgents`  
-2. `ln -sfv /usr/local/opt/postgresql/*.plist ~/Library/LaunchAgents`  
-3. `launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist`
-
-**Now go set the `client_min_messages` to warning, to avoid log spam. But actually I don't care**
+**(Optional) Now you can set the `client_min_messages` to warning, to avoid log spam.**
 
 * `vim /usr/local/var/postgres/postgresql.conf`
 * `client_min_messages = warning           # values in order of decreasing detail:`
@@ -88,7 +78,7 @@ You can only do this through CUI (with git from homebrew)
 ### Get the app running…
 
 * `cd <path-to-project>`
-* `cp .env.example .env` ([`dotenv`](https://github.com/PikachuEXE/rails-best-practice/wiki/Development-Env-Setup-%28OSX-10.8%29))
+* `cp .env.example .env`
 * `cp config/database.yml.example config/database.yml`
 * `rake db:create`
 * `rake db:migrate && rake test:prepare`
