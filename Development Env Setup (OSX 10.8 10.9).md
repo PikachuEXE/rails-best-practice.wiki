@@ -37,7 +37,9 @@ And use [[Zsh Bash config]]
 * `brew install sqlite`
 * `brew install postgresql` *Additional config required (see below)
 
-Might have something missing in the above list, so I put everything here: (2014-09-06)
+Might have something missing in the above list,  
+So I put everything here: 
+Last Update Time: `2014-09-06`
 ```
 advancecomp gdbm gtk+ jpeg librsvg memcached ossp-uuid readline zsh
 atk gdk-pixbuf harfbuzz jpegoptim libtiff mongodb pango redis
@@ -50,7 +52,7 @@ fontconfig git intltool libgpg-error libxslt openssl pkg-config ttfautohint
 ## PG setup
 Check `brew info postgresql`  
 
-# If you don't have `Role does not exist` error
+### If you don't have `Role does not exist` error
 http://stackoverflow.com/questions/8639424/role-does-not-exist-and-unable-to-create-database-when-using-postgresql
 
 **(Optional) Now you can set the `client_min_messages` to warning, to avoid log spam.**
@@ -85,6 +87,7 @@ You can only do this through CUI (with git from homebrew)
 * `rake test:prepare`
 
 ## More Dev tools
-[Gas Mask](http://www.clockwise.ee/gasmask/) for changing hosts on OSX easily
-[Lingon](http://lingon.en.softonic.com/mac) for managing launching agents
-[atMonitor](http://www.atpurpose.com/atMonitor/) for monitoring local processes
+- [Gas Mask](http://www.clockwise.ee/gasmask/) for changing hosts on OSX easily
+- [Lingon](http://lingon.en.softonic.com/mac) for managing launching agents
+- [atMonitor](http://www.atpurpose.com/atMonitor/) for monitoring local processes
+- I should have a blog post for this...
