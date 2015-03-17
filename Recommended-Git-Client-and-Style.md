@@ -17,8 +17,8 @@ Add these symbols with a space to the beginning of each line in commit message
 This should (again just "I think") make the log easier to read
 - `+` for Addition
 - `-` for Removal
-- `*` for changes (feature or behaviour only, not code change)
-- `!` for bug fixes
-- `^` for external dependency update (For Rails it's gems most of the time, and JS plugins sometimes)
-- `$` for refactor
-- `~` for comment/style/whitespaces change only
+- `*` for changes (feature or behaviour related only, not code refactor)
+- `!` for bug fixes 
+- `^` for external dependency update (Ruby gems, JS libraries), product releases
+- `$` for code refactor (`$` means time == money)
+- `~` for comment/style/whitespaces/doc change only
