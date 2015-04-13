@@ -29,19 +29,13 @@ export PATH="./bin:$PATH"
 ### Homebrew
 # Put homebrew things before system things
 [[ -d "/usr/local/bin" ]] && export PATH=/usr/local/bin:$PATH
+[[ -d "/usr/local/sbin" ]] && export PATH=/usr/local/sbin:$PATH
 
 ### Heroku
 [[ -d "/usr/local/heroku/bin" ]] && export PATH=$PATH:/usr/local/heroku/bin
 
 ### SSL
 export SSL_CERT_FILE=/usr/local/etc/openssl/cert.pem
-
-### RVM
-## Single User
-[[ -f "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm"
-## Multi User
-[[ -f "/usr/local/rvm/scripts/rvm" ]] && source "/usr/local/rvm/scripts/rvm"
-```
 
 ### Setup `.zshrc`
 I love [zsh](https://github.com/robbyrussell/oh-my-zsh)!!
