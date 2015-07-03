@@ -26,7 +26,7 @@ You should read that page now and come back
 
 ## Use Homebrew to install things
 * `brew tap homebrew/versions` (from `https://github.com/Homebrew/homebrew-versions`)
-  Useful for some missing packages like `gcc48`
+  Useful for some missing packages like `gcc48`, `gcc49`
 * `brew update` (update formula)  
 * `brew install imagemagick`
 * `brew install git`
@@ -34,19 +34,7 @@ You should read that page now and come back
 * `brew install memcached`
 * `brew install mongodb`
 * `brew install sqlite`
-* `brew install postgresql` *Additional config required (see below)
-
-Might have something missing in the above list,  
-So I put everything here: 
-Last Update Time: `2014-09-06`
-```
-advancecomp gdbm gtk+ jpeg librsvg memcached ossp-uuid readline zsh
-atk gdk-pixbuf harfbuzz jpegoptim libtiff mongodb pango redis
-autoconf gettext icu4c libcroco libtool mysql passenger scons
-automake ghostscript ilmbase libevent libwmf nginx pcre snowcrash
-cairo gifsicle imagemagick libffi libxml2 openexr pixman sqlite
-fontconfig git intltool libgpg-error libxslt openssl pkg-config ttfautohint
-```
+* `brew install postgresql93` *Additional config required (see below)
 
 ## RVM
 Go [Official website](https://rvm.io/) for installation instruction  
@@ -54,7 +42,7 @@ Note: You will need some packages before installing MRI, which better be install
 - gcc48
 
 ## PG setup
-Check `brew info postgresql`  
+Check `brew info postgresql93`  
 
 ### Set the default encoding to UTF-8
 http://stackoverflow.com/questions/16736891/pgerror-error-new-encoding-utf8-is-incompatible
@@ -72,8 +60,8 @@ http://stackoverflow.com/questions/8639424/role-does-not-exist-and-unable-to-cre
 ### Global config
 You can do these by CUI or GUI  
 These are examples, don't brainlessly **copy & paste**  
-* `$ git config --global user.name "pikachuexe"`  
-* `$ git config --global user.email "pikachuexe@gmail.com"`  
+* `$ git config --global user.name "username"`  
+* `$ git config --global user.email "username@email.com"`  
 You can only do this through CUI (with git from homebrew)  
 * `$ git config --global credential.helper osxkeychain` (This is for https)
 
@@ -91,6 +79,7 @@ You can only do this through CUI (with git from homebrew)
 * `cp config/database.yml.example config/database.yml`
 * `rake db:create`
 * `rake db:migrate && rake test:prepare`
+* `rake db:seed` if necessary
 
 ## More Dev tools
 - [Gas Mask](http://www.clockwise.ee/gasmask/) for changing hosts on OSX easily
