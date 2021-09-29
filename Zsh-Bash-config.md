@@ -39,7 +39,7 @@ export SSL_CERT_FILE=/usr/local/etc/openssl/cert.pem
 
 ### Setup `.zshrc`
 I love [zsh](https://github.com/robbyrussell/oh-my-zsh)!!
-```
+
 # Path to your oh-my-zsh configuration.
 ZSH=$HOME/.oh-my-zsh
 
